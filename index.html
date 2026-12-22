@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost & Found Nepal</title>
+    <link rel="stylesheet" href="laf.css">
+</head>
+<body>
+
+    <nav>
+        <h2>Lost & Found <span>Nepal</span></h2>
+        <div>
+            <a href="#home">Home</a>
+            <a href="#items">Items</a>
+            <a href="#report">Report Item</a>
+        </div>
+    </nav>
+
+    <header id="home">
+        <h1>Lost Something? Found Something?</h1>
+        <p>Help people reconnect with their lost belongings.</p>
+
+        <input type="text" id="searchInput"
+               placeholder="Search by item or location...">
+        <button id="searchBtn">Search</button>
+    </header>
+
+    <section id="items">
+        <h2>Recent Reports</h2>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="lost">Lost</button>
+            <button class="filter-btn" data-filter="found">Found</button>
+        </div>
+
+        <div class="items-container" id="itemsContainer">
+            <!-- JavaScript displays items here -->
+        </div>
+    </section>
+
+    <section id="report">
+        <h2>Report an Item</h2>
+        <p>Tell us about something you lost or found.</p>
+
+        <form id="reportForm">
+            <input type="text" id="itemName"
+                   placeholder="Item name" required>
+
+            <select id="itemStatus" required>
+                <option value="">Select status</option>
+                <option value="lost">I lost this item</option>
+                <option value="found">I found this item</option>
+            </select>
+
+            <input type="text" id="itemLocation"
+                   placeholder="Location (e.g. Kathmandu)" required>
+
+            <textarea id="itemDescription"
+                      placeholder="Describe the item..."
+                      required></textarea>
+
+            <button type="submit">Submit Report</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>Lost & Found Nepal | Helping people reconnect</p>
+    </footer>
+
+    <script src="laf.js"></script>
+</body>
+</html>

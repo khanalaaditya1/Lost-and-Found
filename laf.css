@@ -1,0 +1,199 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+}
+
+nav {
+    background: #172554;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h2 span {
+    color: #60a5fa;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+header {
+    text-align: center;
+    padding: 80px 20px;
+    background: #dbeafe;
+}
+
+header h1 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+header p {
+    margin-bottom: 25px;
+}
+
+input, select, textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+header input {
+    width: 300px;
+}
+
+button {
+    padding: 12px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+section {
+    padding: 50px 8%;
+}
+
+section h2 {
+    margin-bottom: 20px;
+}
+
+.filters {
+    margin-bottom: 25px;
+}
+
+.filter-btn {
+    background: #64748b;
+    margin-right: 8px;
+}
+
+.filter-btn.active {
+    background: #2563eb;
+}
+
+.items-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.item-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #00000015;
+}
+
+.item-card h3 {
+    margin: 12px 0;
+}
+
+.item-card p {
+    margin-top: 8px;
+    color: #555;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status.lost {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.status.found {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.item-image {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+#report {
+    background: #e2e8f0;
+}
+
+#report p {
+    margin-bottom: 20px;
+}
+
+#reportForm {
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#reportForm textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+footer {
+    text-align: center;
+    background: #172554;
+    color: white;
+    padding: 20px;
+} 
+
+.delete-btn {
+    margin-top: 15px;
+}
+
+@media (max-width: 750px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .items-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    header input {
+        width: 100%;
+        max-width: 300px;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 500px) {
+    .items-container {
+        grid-template-columns: 1fr;
+    }
+}
+
