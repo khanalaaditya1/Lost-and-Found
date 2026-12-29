@@ -1,3 +1,4 @@
+
 let API_URL = "https://lost-and-found-fwst.onrender.com";
 
 let items = [];
@@ -47,42 +48,45 @@ function displayItems(data) {
         card.appendChild(heading);
         card.appendChild(location);
         card.appendChild(description);
+
+        // Delete button
         let deleteBtn = document.createElement("button");
 
-           deleteBtn.textContent = "Delete";
-           deleteBtn.className ="delete-btn"
+        deleteBtn.textContent = "Delete";
+        deleteBtn.className = "delete-btn";
 
-           deleteBtn.addEventListener("click", function() {
-           deleteItem(item._id);
-           });
+        deleteBtn.addEventListener("click", function() {
+            deleteItem(item._id);
+        });
 
-              card.appendChild(deleteBtn);
+        card.appendChild(deleteBtn);
 
-           let editBtn = document.createElement("button");
+        // Edit button
+        let editBtn = document.createElement("button");
 
-           editBtn.textContent = "Edit";
-           editBtn.className = "edit-btn";
+        editBtn.textContent = "Edit";
+        editBtn.className = "edit-btn";
 
-           editBtn.addEventListener("click", function() {
-           editItem(item);
-           });
+        editBtn.addEventListener("click", function() {
+            editItem(item);
+        });
 
-            card.appendChild(editBtn);
+        card.appendChild(editBtn);
 
         container.appendChild(card);
     });
 }
 
 
+// Search and Filter Items
 function updateItems() {
     let searchValue = searchInput.value.toLowerCase();
 
     let filteredItems = items.filter(function(item) {
 
-
-     let matchesSearch =
-    (item.name || "").toLowerCase().includes(searchValue) ||
-    (item.location || "").toLowerCase().includes(searchValue);
+        let matchesSearch =
+            (item.name || "").toLowerCase().includes(searchValue) ||
+            (item.location || "").toLowerCase().includes(searchValue);
 
         let matchesFilter =
             currentFilter === "all" ||
@@ -94,11 +98,13 @@ function updateItems() {
     displayItems(filteredItems);
 }
 
+
+// Delete Item
 function deleteItem(id) {
 
-fetch(`${API_URL}/items/${id}`, {
-    method: "DELETE"
-})
+    fetch(`${API_URL}/items/${id}`, {
+        method: "DELETE"
+    })
 
     .then(response => {
         if (!response.ok) {
@@ -111,8 +117,7 @@ fetch(`${API_URL}/items/${id}`, {
     .then(data => {
         alert(data.message);
 
-        // Get updated items from MongoDB
-        return fetch("http://localhost:3000/items");
+        return fetch(`${API_URL}/items`);
     })
 
     .then(response => response.json())
@@ -121,13 +126,15 @@ fetch(`${API_URL}/items/${id}`, {
         items = data;
         updateItems();
     })
-    
+
     .catch(error => {
         console.log("Delete error:", error);
         alert(error.message);
     });
 }
 
+
+// Edit Item
 function editItem(item) {
 
     let newName = prompt("Enter new item name:", item.name);
@@ -159,11 +166,13 @@ function editItem(item) {
         return;
     }
 
-    fetch(`http://localhost:3000/items/${item._id}`, {
+    fetch(`${API_URL}/items/${item._id}`, {
         method: "PUT",
+
         headers: {
             "Content-Type": "application/json"
         },
+
         body: JSON.stringify(updatedItem)
     })
 
@@ -178,7 +187,7 @@ function editItem(item) {
     .then(data => {
         alert(data.message);
 
-        return fetch("http://localhost:3000/items");
+        return fetch(`${API_URL}/items`);
     })
 
     .then(response => response.json())
@@ -194,11 +203,14 @@ function editItem(item) {
     });
 }
 
+
+// Search Button
 searchBtn.addEventListener("click", function() {
     updateItems();
 });
 
 
+// Search using Enter
 searchInput.addEventListener("keydown", function(event) {
     if (event.key === "Enter") {
         updateItems();
@@ -206,6 +218,7 @@ searchInput.addEventListener("keydown", function(event) {
 });
 
 
+// Filter Buttons
 filterButtons.forEach(function(button) {
 
     button.addEventListener("click", function() {
@@ -223,6 +236,7 @@ filterButtons.forEach(function(button) {
 });
 
 
+// Report New Item
 reportForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
@@ -239,7 +253,7 @@ reportForm.addEventListener("submit", function(event) {
         description: description
     };
 
-    fetch("http://localhost:3000/items", {
+    fetch(`${API_URL}/items`, {
         method: "POST",
 
         headers: {
@@ -263,8 +277,7 @@ reportForm.addEventListener("submit", function(event) {
 
         reportForm.reset();
 
-        return fetch("http://localhost:3000/items");
-
+        return fetch(`${API_URL}/items`);
     })
 
     .then(response => response.json())
@@ -281,9 +294,17 @@ reportForm.addEventListener("submit", function(event) {
 
 });
 
-fetch("http://localhost:3000/items")
 
-    .then(response => response.json())
+// Load Items from Backend
+fetch(`${API_URL}/items`)
+
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Could not load items");
+        }
+
+        return response.json();
+    })
 
     .then(data => {
         items = data;
