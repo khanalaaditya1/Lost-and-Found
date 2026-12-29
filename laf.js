@@ -1,4 +1,4 @@
-
+let API_URL = "https://lost-and-found-fwst.onrender.com";
 
 let items = [];
 
@@ -96,9 +96,9 @@ function updateItems() {
 
 function deleteItem(id) {
 
-    fetch(`http://localhost:3000/items/${id}`, {
-        method: "DELETE"
-    })
+fetch(`${API_URL}/items/${id}`, {
+    method: "DELETE"
+})
 
     .then(response => {
         if (!response.ok) {
