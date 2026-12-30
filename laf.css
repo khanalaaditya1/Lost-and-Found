@@ -90,10 +90,13 @@ section h2 {
     background: #2563eb;
 }
 
+
 .items-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
+    max-height: 600px;
+    overflow-y: auto;
 }
 
 .item-card {
@@ -194,6 +197,8 @@ footer {
 @media (max-width: 500px) {
     .items-container {
         grid-template-columns: 1fr;
+        overflow-y: auto;
+        max-height: 450px;
     }
 }
 
